@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tap Target Game</title>
+  <style>
+    body {
+      background-color: #050505;
+      color: #00bfff;
+      text-align: center;
+      font-family: sans-serif;
+      margin: 0;
+      height: 100vh;
+    }
+    #gameArea {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+    }
+    #target {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background-color: #00bfff;
+      border-radius: 12px;
+      top: 120px;
+      left: 160px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Score: <span id="score">0</span></h2>
+  <h2>Time: <span id="time">20</span></span>s</h2>
+  <h2>High Score: <span id="highScore">0</span></h2>
+  <p id="statusText"></p>
+<button id="restartBtn" style="display: none;">Restart </button>
+<div id="gameArea">
+    <div id="target"></div>
+  </div>
+  <script>
+    let score=0;
+    let timeLeft=20;
+    const timeText=document .getElementById("time");
+    let gameActive=true;
+    const statusText=document.getElementById("statusText");
+    const restartBtn=document .getElementById("restartBtn");
+    const target=
+    document.getElementById("target");
+    const scoreText=document.getElementById("score");
+    let highScore=localStorage.getItem("tapHighScore_v2") || 0;
+    const highScoreText=document.getElementById("highScore");
+    highScoreText.innerText=highScore;
+    target.addEventListener("click", function (){
+      if (!gameActive) return;
+    score=score+1;
+    playTapSound();
+
+    scoreText.innerText=score;
+if (score > highScore) {
+  highScore = score;
+  highScoreText.innerText = highScore;
+  localStorage.setItem("tapHighScore_v2", highScore);
+}
+      const maxX=250;
+      const maxY=400;
+      target.style.left=Math.floor(Math.random()*maxX)+"px";
+      target.style.top=Math.floor(Math.random()*maxY)+"px";
+   if (score %2=== 0){target.style.backgroundColor = getRandomColor  ();
+      }
+      });function getRandomColor(){const letters="0123456789ABCDEF";let color="#";for(let i=0;i<6;i++){color=color+
+    letters[Math.floor(Math.random()*16)];
+      }
+    return color;
+      }
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playTapSound() {
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "triangle";
+  osc.frequency.value = 560;
+  gain.gain.value = 0.12;
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.08);
+}
+      restartBtn.addEventListener("click", function (){
+        score=0;
+        timeLeft=20;
+        gameActive=true;
+        scoreText.innerText=score;
+        timeText.innerText=timeLeft;statusText.innerText="";
+        restartBtn.style.display="none";startTimer();});
+</script>
+</body>
+</html>
